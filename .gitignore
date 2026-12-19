@@ -4,10 +4,12 @@
 .DS_Store
 node_modules/
 build/
+/sites/cluewise/
 *.xcuserstate
 xcuserdata/
 .sift-education.sqlite*
 /Pitch/
+/*.m4a
 /SIFT_PITCH_CONTEXT.md
 *.sqlite
 *.sqlite-shm

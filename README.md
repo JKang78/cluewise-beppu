@@ -16,11 +16,24 @@ Open a file from the generated `build` folder in Chrome.
 
 | File | Preview |
 | --- | --- |
+| `cluewise Paired Demo.html` | One self-contained recording file with the mobile app and extension, starting on the X chart |
 | `Show Education.html` | Teacher and student working on the same debate |
 | `Show both.html` | Mobile reader and Chrome extension side by side |
 | `Show cluewise.html` | Public debates with an option to bring arguments into class |
 
 These examples use fictional posts and prepared fact-checks. You can run them offline without an API key. To run the local server with SQLite, use `npm start` and visit [cluewise Education](http://127.0.0.1:47321/education-demo.html). The live OpenAI integration is optional.
+
+## Share the demo
+
+For a recording, open `build/cluewise Paired Demo.html` in Chrome. Its two feeds, images and prepared checks travel in a single file. The recording copy focuses on public debates. Use the complete site for Education.
+
+Run `npm run build:site` to regenerate both that file and the complete static website in `sites/cluewise/dist`. Publish only the contents of `dist` to a static HTTPS host, with `index.html` at the root. On macOS you can make a fresh upload ZIP from the project folder with the following command.
+
+```sh
+(cd sites/cluewise/dist && COPYFILE_DISABLE=1 zip -qrX ../../../build/cluewise-web.zip . -x '*.DS_Store')
+```
+
+The hosted preview uses fictional examples and prepared checks. Try the X red flag and **View evidence**, then the second Instagram post for **Opinion** and **cluewise Debate**. New classroom activity stays in the browser. This edition does not share a classroom between devices or run live checks. Keep the server, keys, and database outside the upload.
 
 ## Try cluewise Education
 
