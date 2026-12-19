@@ -1,0 +1,327 @@
+body {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f1f2f7;
+}
+.demo-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 20px;
+  align-items: center;
+  background: #fff;
+  padding: 0 clamp(18px, 2.4vw, 42px);
+  border-bottom: 1px solid #e1e2ec;
+}
+.demo-head svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.demo-head .edu-brand {
+  width: fit-content;
+}
+.demo-head .edu-brand:hover {
+  text-decoration: none;
+}
+.demo-head nav,
+.demo-end,
+.pair-labels {
+  display: flex;
+  align-items: center;
+}
+.demo-head nav {
+  gap: 16px;
+}
+.demo-head nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+  color: #616177;
+  height: 68px;
+  padding-inline: 14px;
+}
+.demo-head nav button:hover,
+.demo-head nav button[aria-current] {
+  color: var(--purple);
+}
+.demo-head nav button[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 5px -1px;
+  height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: var(--purple);
+}
+.demo-end {
+  justify-self: end;
+  gap: 17px;
+}
+.demo-tag {
+  color: #65647b;
+  font-weight: 540;
+  font-size: 13px;
+}
+.demo-head .icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.demo-head .icon-btn[aria-current] {
+  background: var(--wash);
+  color: var(--purple);
+}
+.pair-labels {
+  display: none;
+}
+.pair {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1680px;
+  align-self: center;
+  padding: clamp(14px, 1.65vw, 26px) clamp(18px, 2.4vw, 42px);
+}
+.panes {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(428px, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(14px, 1.65vw, 26px);
+}
+iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #fff;
+  min-width: 0;
+}
+.panes iframe {
+  border-radius: 20px;
+  border: 1px solid #dedfe9;
+  box-shadow:
+    0 3px 10px #26204405,
+    0 1px 2px #26204406;
+}
+body[data-page='plans'] .pair {
+  max-width: 1060px;
+}
+body[data-page='plans'] .panes {
+  grid-template-columns: minmax(0, 1fr);
+}
+body[data-page='plans'] .pair-labels,
+body[data-page='plans'] iframe + iframe {
+  display: none;
+}
+.demo-settings {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.demo-settings > * {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 14px 16px;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: left;
+}
+.demo-settings > * + * {
+  border-top: 1px solid var(--line);
+}
+.demo-settings > *:hover {
+  background: var(--wash);
+  color: var(--purple);
+  text-decoration: none;
+}
+.demo-settings > *:focus-visible {
+  outline-offset: -3px;
+}
+.demo-settings > *::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  grid-column: 2;
+  grid-row: 1/3;
+}
+.demo-settings small {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 950px) {
+  .demo-head {
+    grid-template-columns: 1fr auto auto;
+    gap: 14px;
+  }
+  .demo-head nav {
+    gap: 4px;
+  }
+  .demo-head nav button {
+    font-size: 13px;
+    height: 60px;
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .demo-end {
+    gap: 10px;
+  }
+  .pair-labels {
+    display: flex;
+    border-radius: 12px;
+    padding: 3px;
+    background: #f1f1f7;
+  }
+  .pair-labels button {
+    min-height: 36px;
+    padding: 5px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #66647d;
+    text-align: center;
+  }
+  .pair-labels [aria-pressed='true'] {
+    background: white;
+    color: var(--purple);
+    box-shadow: 0 1px 4px #27165c1c;
+  }
+  .demo-tag {
+    display: none;
+  }
+  .pair {
+    padding: 12px;
+  }
+  .panes {
+    position: relative;
+    display: block;
+  }
+  .panes iframe {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+  .pair[data-pane='teacher'] iframe + iframe,
+  .pair[data-pane='student'] iframe:first-child {
+    visibility: hidden;
+  }
+}
+@media (max-width: 790px) {
+  .demo-head {
+    grid-template-columns: auto 1fr;
+    gap: 4px 8px;
+    padding: 9px 14px 0;
+  }
+  .demo-head nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 0;
+  }
+  .demo-head nav button {
+    flex: 1;
+    height: 46px;
+    padding-inline: 2px;
+  }
+  .demo-head nav button[aria-current]::after {
+    inset-inline: 0;
+  }
+  .demo-head .edu-brand {
+    gap: 5px;
+  }
+  .pair {
+    padding: 8px;
+  }
+  .demo-end {
+    gap: 7px;
+  }
+  .pair-labels button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 435px) {
+  .demo-head {
+    padding-inline: 9px;
+  }
+  .demo-head .edu-brand span {
+    font-size: 14px;
+  }
+  .demo-head .edu-brand img {
+    width: 98px;
+  }
+  .pair-labels button {
+    padding-inline: 6px;
+  }
+  .demo-end {
+    gap: 4px;
+  }
+  .demo-head nav button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 369px) {
+  .demo-head {
+    grid-template-columns: 1fr auto 40px;
+    column-gap: 5px;
+  }
+  .demo-head .demo-end {
+    display: contents;
+  }
+  .demo-head .pair-labels {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .demo-head .icon-btn {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .demo-head nav {
+    grid-column: 1 / 3;
+  }
+  .demo-head nav svg {
+    display: none;
+  }
+  .demo-head nav button {
+    flex: auto;
+  }
+}
+@media (max-width: 330px) {
+  .demo-head {
+    padding-inline: 6px;
+  }
+  .demo-head .edu-brand img {
+    width: 82px;
+  }
+  .demo-head .edu-brand span {
+    font-size: 12px;
+  }
+  .pair-labels button {
+    padding-inline: 3px;
+  }
+}
+@media (max-height: 730px) and (min-width: 951px) {
+  .demo-head nav button {
+    height: 56px;
+  }
+  .pair {
+    padding-block: 10px;
+  }
+}

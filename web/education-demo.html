@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>cluewise Education Demo</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="edu.css">
+<link rel="stylesheet" href="edu-demo.css">
+<script src="edu-demo.js" defer></script>
+</head>
+<body>
+<header class="demo-head">
+<a class="edu-brand" href="education.html" aria-label="Choose a cluewise Education role"><img src="assets/wordmark.svg" alt="cluewise"><span>Education</span></a>
+<nav aria-label="Classroom">
+  <button data-present="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Lesson</button>
+  <button data-present="debates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M9 11h6m-6 5h6"/><rect x="8" y="3" width="8" height="4" rx="2"/></svg>Assignments</button>
+  <button data-present="plans"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 10h18m-14 5h4"/></svg>Plans</button>
+</nav>
+<div class="demo-end">
+  <span class="demo-tag">Fictional demo</span>
+  <div class="pair-labels" role="group" aria-label="View as"><button data-panel="teacher">Teacher</button><button data-panel="student">Student</button></div>
+  <button data-guide class="icon-btn" aria-haspopup="dialog" aria-label="Demo settings and tools" title="Demo settings and tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m5 0h4M4 17h4m5 0h7"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="10.5" cy="17" r="2.5"/></svg></button>
+</div>
+</header>
+<div class="pair" data-pane="teacher">
+<div class="panes"><iframe src="education.html?pair=1&amp;role=teacher" title="Teacher dashboard"></iframe>
+<iframe src="education.html?pair=1&amp;role=student" title="Student experience"></iframe></div>
+</div>
+<dialog id="edu-modal" aria-labelledby="guide-title">
+<form method="dialog" class="stack">
+<div class="between"><h2 id="guide-title">Demo settings</h2><button class="icon-btn" value="close" aria-label="Close settings">✕</button></div>
+<div class="demo-settings">
+<button type="button" data-present="tools"><b>All tools</b><small>Classrooms, assignments, analytics and grades</small></button>
+<button type="button" data-present="example"><b>Election lesson</b><small>Return to the example with sample answers</small></button>
+<a href="education.html"><b>Choose a role</b><small>Open just the teacher or student view</small></a>
+</div>
+<button class="btn danger" type="button" data-present="reset">Reset demo data</button>
+<p class="muted fine">Fictional classroom in Beppu. No university affiliation.</p>
+</form></dialog>
+</body></html>

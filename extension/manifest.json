@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "cluewise — Feed fact-checker",
+  "description": "Fact-check posts with OpenAI, see the evidence and discuss individual claims in cluewise Debate.",
+  "version": "0.1.0",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "action": { "default_title": "cluewise", "default_popup": "popup.html", "default_icon": "icon.png" },
+  "icons": { "128": "icon.png" },
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [{
+    "matches": [
+      "https://*.instagram.com/*", "https://*.youtube.com/*",
+      "https://*.x.com/*", "https://*.twitter.com/*",
+      "https://*.bbc.com/*", "https://*.bbc.co.uk/*", "https://*.nhk.or.jp/*",
+      "https://*.japantimes.co.jp/*", "https://*.reuters.com/*",
+      "https://*.apnews.com/*", "https://*.cnn.com/*",
+      "https://*.theguardian.com/*", "https://*.nytimes.com/*"
+    ],
+    "js": ["extract.js", "bridge.js", "demo/debate-common.js", "demo/debate-check.js", "demo/debate.js", "overlay.js"],
+    "run_at": "document_idle"
+  }]
+}

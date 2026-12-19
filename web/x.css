@@ -1,0 +1,923 @@
+/* Shared demo switch and dashboard preview. */
+.ig-toolbar .switch-demo {
+  border-left: 1px solid #dedde6;
+  padding-left: 11px;
+  height: 20px;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ig-toolbar .switch-demo:hover {
+  color: var(--violet);
+}
+@media (max-width: 420px) {
+  .ig-toolbar {
+    padding-inline: 10px;
+    gap: 10px;
+  }
+  .switch-demo span {
+    display: none;
+  }
+}
+.media.share {
+  aspect-ratio: 1000/560;
+}
+.media.share .flags {
+  top: 5%;
+  left: 3%;
+  bottom: auto;
+}
+.media.share:after {
+  display: none;
+}
+
+/* X timeline */
+.x-on {
+  --x-blue: #1d9bf0;
+  --x-muted: #536471;
+  --x-line: #eff3f4;
+  --x-hover: #f7f9f9;
+  font:
+    15px/1.34 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  color: #0f1419;
+}
+.x-on #main.x-main {
+  margin: 0 auto;
+  width: min(100% - 32px, 1240px);
+  display: grid;
+  grid-template-columns: minmax(206px, 260px) minmax(540px, 600px) minmax(290px, 350px);
+  gap: 0;
+  justify-content: space-between;
+  align-items: start;
+}
+.x-main small,
+.x-me small,
+.x-person small {
+  display: block;
+  font-size: 14px;
+  color: var(--x-muted);
+}
+.x-main b,
+.x-person b {
+  font-weight: 700;
+}
+.x-nav {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: 3px 8px 14px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  overflow: auto;
+  --dim: 40px;
+}
+.x-nav button {
+  border-radius: 99px;
+  font-size: 20px;
+  padding: 12px;
+  gap: 19px;
+  flex: none;
+}
+.x-nav button:hover,
+.x-tabs button:hover,
+.x-mobile button:hover {
+  background: #0f141914;
+}
+.x-nav button[data-x='home'],
+.x-top b {
+  font-weight: 700;
+}
+.x-nav .x-logo {
+  padding: 10px;
+}
+.x-nav .x-post-btn,
+.x-compose button:last-child,
+.x-person button[data-x='follow'] {
+  background: #0f1419;
+  color: white;
+  font-weight: 700;
+  padding: 0 18px;
+  border-radius: 99px;
+  height: 36px;
+}
+.x-nav .x-post-btn {
+  margin: 14px 0;
+  width: min(100%, 224px);
+  height: 52px;
+  font-size: 17px;
+}
+.x-nav .x-post-btn:hover,
+.x-compose button:last-child:hover,
+.x-person [data-x='follow']:hover {
+  background: #29343b;
+}
+.x-nav .x-post-btn svg,
+.x-mobile,
+.x-fab,
+.x-on #dock span {
+  display: none;
+}
+.x-nav .x-me {
+  display: flex;
+  margin-top: auto;
+  width: 100%;
+  font-size: 15px;
+  gap: 10px;
+  justify-content: flex-start;
+}
+.x-me > svg {
+  margin-left: auto;
+}
+.x-center {
+  min-width: 0;
+  border-inline: 1px solid var(--x-line);
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+.x-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #fffffff3;
+  backdrop-filter: blur(15px);
+}
+.x-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--x-line);
+}
+.x-tabs button {
+  flex: 1;
+  height: 53px;
+  position: relative;
+  font-weight: 550;
+  color: var(--x-muted);
+}
+.x-tabs [aria-pressed='true'] {
+  color: #0f1419;
+  font-weight: 700;
+}
+.x-tabs [aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  width: 58px;
+  height: 4px;
+  bottom: 0;
+  background: var(--x-blue);
+  border-radius: 8px;
+}
+.x-tabs [data-x='following']:after {
+  width: 74px;
+}
+.x-compose {
+  display: flex;
+  padding: 16px;
+  align-items: center;
+  --dim: 40px;
+  border-bottom: 1px solid var(--x-line);
+  gap: 11px;
+}
+.x-compose button:first-of-type {
+  color: var(--x-muted);
+  font-size: 20px;
+  margin-right: auto;
+}
+.x-compose button:last-child {
+  font-size: 15px;
+}
+.x-tweet {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 9px;
+  --dim: 40px;
+  padding: 12px 16px 4px;
+  align-items: start;
+  border-bottom: 1px solid var(--x-line);
+  scroll-margin-top: 54px;
+}
+.x-tweet:hover {
+  background: #00000006;
+}
+.x-top {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 21px;
+}
+.x-top [data-x='author'] {
+  min-width: 0;
+  gap: 2px;
+}
+.x-top [data-x='author'] b,
+.x-top [data-x='author'] span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.x-top [data-x='author'] b {
+  flex-shrink: 0;
+}
+.x-top [data-x='author']:hover b {
+  text-decoration: underline;
+}
+.x-top [data-x='author'] span {
+  margin-left: 2px;
+  color: var(--x-muted);
+}
+.x-top time {
+  color: var(--x-muted);
+  flex-shrink: 0;
+}
+.x-top [data-x='options'] {
+  color: var(--x-muted);
+  margin-left: auto;
+  padding: 4px;
+}
+.x-tweet [data-testid='tweetText'] {
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.x-photo {
+  position: relative;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #edf0f3;
+}
+.x-photo > button:first-child,
+.x-photo img {
+  display: block;
+  width: 100%;
+}
+.x-photo img {
+  height: auto;
+  max-height: 450px;
+  object-fit: cover;
+}
+.x-photo .ig-flags {
+  top: 10px;
+  left: 10px;
+  padding: 3px;
+}
+.x-content > .ig-flags {
+  position: static;
+  background: #ffeded;
+  border: 0;
+  padding: 2px 5px;
+  border-radius: 9px;
+  box-shadow: none;
+  margin-top: 9px;
+}
+.x-content > .ig-flags .false {
+  color: #aa243d;
+}
+.x-content [data-sift-slot] {
+  height: 46px;
+  width: 100%;
+}
+.ig-paused .x-count,
+.ig-paused [data-sift-slot] {
+  display: none;
+}
+.x-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--x-muted);
+  margin-top: 3px;
+}
+.x-actions button {
+  height: 37px;
+  gap: 5px;
+  font-size: 13px;
+}
+.x-actions > div {
+  display: flex;
+  gap: 10px;
+}
+.x-actions button:hover,
+.x-top [data-x='options']:hover,
+.x-actions [data-save][aria-pressed='true'] {
+  color: var(--x-blue);
+}
+.x-actions [data-save][aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.x-actions [data-x='like']:is(:hover, [aria-pressed='true']) {
+  color: #f91880;
+}
+.x-actions [data-x='repost']:is(:hover, [aria-pressed='true']) {
+  color: #00a472;
+}
+.x-count {
+  margin: 2px 0 10px;
+  background: #f6f5fc;
+  border-radius: 12px;
+  color: #423480;
+}
+.x-count [data-x='count'] {
+  width: 100%;
+  padding: 10px 12px;
+  gap: 7px;
+  justify-content: start;
+  font-size: 14px;
+}
+.x-count [data-x='count'] svg {
+  margin-left: auto;
+}
+.x-count [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.x-count img {
+  width: 18px;
+  height: 19px;
+}
+#x-tally {
+  scroll-margin-bottom: 72px;
+  padding: 0 12px 12px;
+  color: #252339;
+  font-size: 14px;
+}
+.x-center:has([data-x='count'][aria-expanded='true']) .x-fab {
+  display: none;
+}
+#x-tally table {
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 13px;
+}
+#x-tally caption {
+  text-align: left;
+  color: #625d77;
+  margin-bottom: 4px;
+}
+#x-tally th:first-child {
+  text-align: left;
+}
+#x-tally td,
+#x-tally th {
+  padding: 5px 0;
+  border-bottom: 1px solid #dfdcec;
+}
+#x-tally td:last-child {
+  color: #09674e;
+  font-weight: 600;
+}
+#x-tally p {
+  margin: 10px 0;
+}
+#x-tally button {
+  gap: 5px;
+  color: #6141d3;
+  font-weight: 600;
+}
+.x-empty {
+  padding: 28px;
+}
+.x-aside {
+  position: sticky;
+  top: 5px;
+  margin-left: 17px;
+  gap: 16px;
+  min-width: 0;
+}
+.x-aside .x-search,
+#x-query {
+  padding: 0 16px;
+  background: #fff;
+  border: 1px solid #d5dce0;
+  border-radius: 40px;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 9px;
+  color: var(--x-muted);
+  height: 42px;
+}
+.x-aside section {
+  padding: 12px 0 5px;
+  border: 1px solid var(--x-line);
+  border-radius: 16px;
+}
+.x-aside h2 {
+  padding: 0 16px 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.x-aside [data-x='goto'] {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 16px;
+}
+.x-aside [data-x='goto']:hover,
+.x-aside .x-person:hover,
+.x-result:hover {
+  background: var(--x-hover);
+}
+.x-aside [data-x='goto'] b {
+  display: block;
+  margin: 1px 0;
+}
+.x-aside [data-x='goto'] small,
+.x-aside p {
+  font-size: 13px;
+  color: var(--x-muted);
+}
+.x-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  --dim: 40px;
+}
+.x-aside .x-person {
+  padding: 10px 16px;
+}
+.x-person [data-x='author'] {
+  gap: 9px;
+  text-align: left;
+}
+.x-person b {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.x-person [data-x='follow'] {
+  margin-left: auto;
+  font-size: 14px;
+  height: 32px;
+  padding-inline: 14px;
+}
+.x-person [data-x='follow'][aria-pressed='true'] {
+  background: white;
+  color: #0f1419;
+  border: 1px solid #cfd9de;
+}
+.x-aside p {
+  margin-left: 16px;
+}
+.x-result:not([hidden]) {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: flex-start;
+  --dim: 37px;
+  width: 100%;
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--x-line);
+}
+.x-result[hidden] {
+  display: none;
+}
+#x-draft {
+  border: 1px solid #d5dce0;
+  font-size: 16px;
+  padding: 12px;
+  border-radius: 14px;
+  min-height: 128px;
+  margin-bottom: 12px;
+}
+@media (max-width: 1210px) {
+  .x-on #main.x-main {
+    grid-template-columns: 76px minmax(490px, 600px) minmax(305px, 350px);
+    max-width: 1050px;
+  }
+  .x-nav {
+    align-items: center;
+    padding-inline: 0;
+  }
+  .x-nav button > span:not(.ig-avatar),
+  .x-nav .x-me svg {
+    display: none;
+  }
+  .x-nav .x-me {
+    width: auto;
+  }
+  .x-nav .x-post-btn {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+  }
+  .x-nav .x-post-btn svg {
+    display: block;
+  }
+}
+@media (max-width: 963px) {
+  .x-on #main.x-main {
+    max-width: 690px;
+    grid-template-columns: 76px minmax(0, 600px);
+  }
+  .x-aside {
+    display: none;
+  }
+}
+@media (max-width: 765px) {
+  .x-on #main.x-main {
+    max-width: 600px;
+    width: 100%;
+    display: block;
+  }
+  .x-nav,
+  .x-compose {
+    display: none;
+  }
+  .x-mobile {
+    padding-inline: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 47px;
+    --dim: 31px;
+  }
+  .x-mobile button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+  .x-sticky {
+    top: 36px;
+  }
+  .x-center {
+    border: 0;
+  }
+  .x-tabs button {
+    height: 46px;
+  }
+  .x-tweet {
+    padding-inline: 13px;
+    scroll-margin-top: 130px;
+  }
+  .x-fab {
+    display: flex;
+    position: fixed;
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    right: 18px;
+    border-radius: 50%;
+    background: var(--x-blue);
+    color: white;
+    width: 53px;
+    height: 53px;
+    box-shadow: 0 4px 10px #10101039;
+    z-index: 2;
+  }
+  .x-on #dock {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    height: auto;
+    gap: 0;
+    z-index: 4;
+    border-top: 1px solid var(--x-line);
+  }
+  .x-actions button {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .x-actions > div {
+    gap: 7px;
+  }
+  .x-photo .ig-flags {
+    top: 7px;
+    left: 7px;
+  }
+  .x-photo .ig-flags .badge {
+    font-size: 11px;
+    padding: 1px 4px;
+    gap: 3px;
+  }
+}
+@media (max-width: 375px) {
+  .x-tweet {
+    grid-template-columns: 34px minmax(0, 1fr);
+    --dim: 34px;
+    padding-inline: 9px;
+    gap: 7px;
+  }
+  .x-top {
+    font-size: 14px;
+  }
+  .x-actions [data-x='views'] svg {
+    display: none;
+  }
+  #x-tally table {
+    font-size: 11px;
+  }
+}
+
+/* A single entry point on the post, comments view and full assessment. */
+body .join-debate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 40px;
+  background: #633be0;
+  color: white;
+  font-weight: 650;
+  font-size: 13px;
+  line-height: 20px;
+  padding: 7px 12px;
+  gap: 6px;
+}
+body .join-debate:hover {
+  background: #502bc7;
+}
+body .join-debate svg:last-child {
+  display: none;
+}
+body.ig-on .ig-replies {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ig-replies .join-debate {
+  padding: 5px 10px;
+}
+.sheetbody .join-debate,
+.post .join-debate {
+  display: flex;
+  width: 100%;
+  font-size: 14px;
+  padding: 12px 16px;
+  margin: 12px 0 0;
+  border-radius: 13px;
+}
+.sheetbody .join-debate {
+  margin: 0 0 16px;
+  background: var(--violet);
+  color: white;
+}
+.sheetbody .join-debate:hover {
+  background: #5834cf;
+}
+.sheetbody .join-debate svg:last-child,
+.post .join-debate svg:last-child {
+  display: block;
+  margin-left: auto;
+}
+.x-debate-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: start;
+  margin: 2px 0 10px;
+}
+.x-debate-row .x-count {
+  flex: 1 1 170px;
+  margin: 0;
+}
+.x-count:has([aria-expanded='true']) {
+  flex-basis: 100%;
+}
+.x-debate-row .join-debate {
+  padding: 9px 12px;
+  border-radius: 12px;
+  flex: 1;
+}
+.x-debate-row .x-count + .join-debate {
+  flex: 1 0 auto;
+}
+.x-debate-row .x-count [data-x='count'] {
+  font-size: 13px;
+  gap: 5px;
+  padding: 9px 10px;
+}
+.x-debate-row .x-count [data-x='count'] img {
+  width: 16px;
+}
+.ig-paused .join-debate,
+.unmarked .post .join-debate {
+  display: none;
+}
+@media (max-width: 350px) {
+  .ig-replies .join-debate {
+    padding: 4px 7px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .ig-on .ig-replies {
+    font-size: 13px;
+  }
+}
+
+/* Treat the fact check and cluewise's discussion as distinct, adjacent controls. */
+body.ig-on .ig-flags:has(.debate-action),
+#stream .news-reel > .ig-flags:has(.debate-action) {
+  padding: 0;
+  gap: 6px;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+:is(.flags, .ig-flags):has(.debate-action) > :is(.badge, .debate-action) {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #fff;
+  border: 1px solid #ffffffab;
+  box-shadow: 0 2px 8px #16102e35;
+}
+:is(.flags, .ig-flags):has(.debate-action) > .badge {
+  background: #c62e42;
+}
+:is(.flags, .ig-flags):has(.debate-action) > .badge.opinion {
+  background: #ffda38;
+  color: #372700;
+}
+:is(.flags, .ig-flags):has(.debate-action) > .badge.misleading {
+  background: #a75413;
+}
+:is(.flags, .ig-flags):has(.debate-action) > .debate-action {
+  position: relative;
+  z-index: 1;
+  padding: 0 12px;
+  background: #633be0;
+  font-size: 13px;
+  font-weight: 700;
+}
+:is(.flags, .ig-flags):hover > .debate-action {
+  background: #512ac8;
+}
+.news-reel .ig-flags .debate-action svg {
+  width: 18px;
+}
+@media (max-width: 350px) {
+  :is(.flags, .ig-flags):has(.debate-action) > :is(.badge, .debate-action) {
+    gap: 4px;
+    padding: 0 7px;
+    font-size: 11px;
+    height: 32px;
+  }
+  .ig-flags:has(.debate-action) > .badge svg {
+    display: none;
+  }
+}
+
+/* Keep the chart's fictional-data label readable in narrow columns. */
+@media (max-width: 565px), (min-width: 964px) and (max-width: 1240px) {
+  .x-on:not(.ig-paused) .x-tweet[data-id='share'] .x-photo,
+  body:not(.unmarked) .media.share {
+    background: #213858;
+    padding-top: 48px;
+  }
+  .media.share {
+    aspect-ratio: auto;
+  }
+  .media.share img {
+    height: auto;
+  }
+  .media.share .flags {
+    top: 8px;
+  }
+}
+
+/* The frame sits over the card edges and never intercepts media controls. */
+body:not(.ig-paused) .sift-active-debate:not(.unmarked .post) {
+  position: relative;
+  border-radius: 17px;
+  border-bottom-color: transparent;
+}
+body:not(.ig-paused) .sift-active-debate:not(.unmarked .post)::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: 3;
+  border: 3px solid #7851ec;
+  border-radius: inherit;
+  box-shadow: 0 0 0 3px #8258ff18;
+}
+body .sift-activity {
+  background: #f0eaff;
+  color: #582dc5;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 18px;
+  white-space: nowrap;
+  padding: 5px 10px;
+  gap: 7px;
+  border-radius: 26px;
+  flex: none;
+  margin-left: auto;
+}
+.sift-activity::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #7140ed;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #7846f121;
+}
+.sift-activity:hover {
+  background: #e3d8ff;
+}
+.ig-paused .sift-activity,
+.unmarked .post .sift-activity {
+  display: none;
+}
+.sift-activity + :is(.bookmark, [data-x='options']) {
+  margin-left: 0;
+}
+.x-top:has(.sift-activity) {
+  height: auto;
+  margin-bottom: 4px;
+}
+.x-top .sift-activity {
+  padding: 3px 9px;
+}
+.ig-on:not(.ig-paused) .x-tweet.sift-active-debate {
+  margin-block: 6px;
+}
+@media (min-width: 766px) {
+  body.ig-on:not(.ig-paused) .ig-post.sift-active-debate::after {
+    inset-inline: -12px;
+  }
+  .ig-on:not(.ig-paused) .ig-post.sift-active-debate {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 765px) {
+  .ig-on:not(.ig-paused) .ig-post.sift-active-debate {
+    margin: 4px 5px 7px;
+  }
+  .sift-active-debate .ig-by {
+    gap: 6px;
+    padding-right: 6px;
+  }
+  .sift-active-debate .ig-name {
+    min-width: 0;
+  }
+  .sift-active-debate .ig-name b,
+  .sift-active-debate .ig-name small {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sift-active-debate .ig-by [data-ig='more'] {
+    min-width: 26px;
+  }
+  body .sift-activity {
+    font-size: 11.5px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 445px) {
+  .x-top:has(.sift-activity) [data-x='author'] span,
+  .byline:has(.sift-activity) .avatar {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .sift-active-debate .ig-name b span,
+  .sift-active-debate .x-top time {
+    display: none;
+  }
+  .sift-active-debate .ig-by {
+    gap: 4px;
+  }
+  body .sift-activity {
+    font-size: 11px;
+    padding-inline: 6px;
+    gap: 5px;
+  }
+}
+:root:has(> [data-sift-debate]) {
+  overflow: hidden;
+}
+@media (max-width: 765px) {
+  :root:has(> [data-post-preview]) .ig-on :is(#bar, .x-sticky) {
+    visibility: hidden;
+  }
+}
+@media (min-width: 766px) and (max-width: 1110px) {
+  :root:has(> [data-post-preview]) .ig-on :is(.ig-suggestions, .x-aside) {
+    display: none;
+  }
+  :root:has(> [data-post-preview]) .ig-on .ig-wrap {
+    margin-left: 0;
+    width: calc(100% - 375px);
+  }
+  :root:has(> [data-post-preview]) .x-on #main.x-main {
+    margin-left: 0;
+    width: calc(100% - 375px);
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+}

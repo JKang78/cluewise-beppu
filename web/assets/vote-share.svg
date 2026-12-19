@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="headline description">
+  <title id="headline">Night Desk · Candidate A vote share</title>
+  <desc id="description">Fictional data. Candidate A’s share drops from 52.0% at midnight to 46.7% at 6 AM.</desc>
+  <defs>
+    <linearGradient id="studio" x2="1" y2="1">
+      <stop stop-color="#213858"/>
+      <stop offset=".54" stop-color="#101f39"/>
+      <stop offset="1" stop-color="#091326"/>
+    </linearGradient>
+    <linearGradient id="graph" x2="0" y2="1">
+      <stop stop-color="#318edf" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#2775d9" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#ec3547"/>
+      <stop offset="1" stop-color="#ff5550"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#studio)" d="M0 0h1000v560H0z"/>
+  <path fill="#436494" opacity=".18" d="M0 0h392L260 135H0zM436 0h80L384 135h-80z"/>
+  <path fill="#6b8bb5" opacity=".12" d="M0 0h293L160 135H0z"/>
+  <path fill="#1c3557" d="M0 134h1000v88H0z"/>
+  <path fill="url(#edge)" d="M0 134h19v88H0z"/>
+  <path stroke="#8eb1da" stroke-opacity=".35" stroke-width="2" d="M0 134h1000M0 222h1000"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" fill="#fff">
+    <g transform="translate(528 10) scale(1.38)">
+      <path fill="#fc313c" d="M10 16h60v5H10z"/>
+      <path d="M10 28h7l13 18V28h7v32h-7L17 42v18h-7zm32 0h12c12 0 17 7 17 16s-5 16-17 16H42zm8 7v18h4c6 0 9-4 9-9s-3-9-9-9z"/>
+    </g>
+    <text x="651" y="62" font-size="42" letter-spacing="1">NIGHT DESK</text>
+    <text x="652" y="103" font-size="31" letter-spacing="1.7" fill="#b9d7fb">FICTIONAL DATA</text>
+    <g text-anchor="middle">
+      <text x="277" y="198" font-size="54">CANDIDATE A</text>
+      <path stroke="#6d91bc" stroke-width="3" d="M508 153v51"/>
+      <text x="730" y="198" font-size="54" fill="#bfe2ff">VOTE SHARE</text>
+      <g fill="none" stroke="#a2bcd8" stroke-opacity=".2" stroke-width="2">
+        <path d="M56 277h888M56 354h888M56 431h888"/>
+        <path stroke-dasharray="7 8" d="M213 234v232M787 234v232"/>
+      </g>
+      <path fill="url(#graph)" d="M213 343 787 435v38H213z"/>
+      <path stroke="#75dfff" stroke-width="11" d="M213 343 787 435"/>
+      <g stroke="#75dfff" fill="#0c1a34" stroke-width="8">
+        <circle cx="213" cy="343" r="17"/>
+        <circle cx="787" cy="435" r="17"/>
+      </g>
+      <g font-size="91" letter-spacing="-3">
+        <text x="213" y="303">52.0%</text>
+        <text x="787" y="389">46.7%</text>
+      </g>
+      <path stroke="#547298" stroke-width="3" d="M56 473h888"/>
+      <g font-size="43" letter-spacing="1.5" fill="#d6e6fe">
+        <text x="213" y="529">MIDNIGHT</text>
+        <text x="787" y="529">6 AM</text>
+      </g>
+    </g>
+  </g>
+</svg>

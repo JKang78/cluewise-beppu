@@ -1,0 +1,22 @@
+{
+  "name": "cluewise-beppu",
+  "version": "0.1.0",
+  "description": "cluewise — fact-checking, evidence-based debate and media literacy for classrooms, mobile and Chrome",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build:extension": "node scripts/package-extension.mjs",
+    "test:ui": "npm run build && node --test tests/*.cjs",
+    "build:demo": "node scripts/package-demo.mjs",
+    "build:education": "node scripts/package-education.mjs",
+    "build": "npm run build:extension && npm run build:demo && npm run build:education"
+  },
+  "devDependencies": {
+    "jsdom": "21.1.2"
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>cluewise extractor checks</title>
+<style>
+  body { font: 16px/1.5 system-ui; max-width: 55ch; margin: 2rem auto; }
+  #fixture { position: fixed; top: 0; left: 0; width: 320px; }
+  ytd-rich-item-renderer, yt-lockup-view-model, ytm-video-with-context-renderer,
+  ytm-slim-video-metadata-renderer, ytd-reel-video-renderer { display: block; }
+</style>
+<h1>cluewise extractor checks</h1>
+<pre id="result">Running…</pre>
+<div id="fixture"></div>
+<script src="../extension/extract.js"></script>
+<script>
+  // Open this file directly in a browser. All sample posts and media are local.
+  const fixture = document.querySelector('#fixture');
+  const result = document.querySelector('#result');
+  const { scan, capture } = BeppuExtract;
+  let count = 0;
+  function check(condition, message) {
+    if (!condition) throw new Error(message);
+    count++;
+  }
+  function load(url, html) {
+    fixture.innerHTML = html;
+    return scan({
+      location: new URL(url),
+      querySelector: fixture.querySelector.bind(fixture),
+      querySelectorAll: fixture.querySelectorAll.bind(fixture)
+    });
+  }
+
+  async function test() {
+    const post = '<article><header>Handle</header><span dir="auto">A new train starts tomorrow</span>' +
+      '<button aria-label="AI info">Details</button><ul><li><span dir="auto">A reply</span></li></ul>' +
+      '<form><textarea>My private note</textarea></form></article>';
+    const home = 'https://www.instagram.com/';
+    const [ig] = load(home, post);
+    check(ig.element === fixture.firstElementChild && ig.platform === 'Instagram', 'Stable Instagram article');
+    check(ig.text === 'A new train starts tomorrow' && ig.disclosure === 'AI info', 'Instagram caption and disclosure');
+    const [reel] = load(home + 'reels/2/', '<main><div><video></video><h1>Reel title</h1></div></main>');
+    check(reel.text === 'Reel title' && reel.media.tagName === 'VIDEO', 'Reel without article');
+    check(await capture(reel) === null, 'Unreadable video');
+    check(!load(home + 'direct/inbox/', post).length, 'Direct messages');
+    check(!load(home + 'accounts/login/', post).length, 'Login page');
+    check(!load(home, post + '<input type="password">').length, 'Login prompt');
+    check(!load('https://instagram.com.bad.example/', post).length, 'Lookalike host');
+    check(!load(home, '<aside>' + post + '</aside><div hidden>' + post + '</div>').length, 'Hidden and sidebar content');
+    check(!load(home, '<div style="position:fixed;top:500vh">' + post + '</div>').length, 'Distant post');
+    check(!load(home, '<div contenteditable>' + post + '</div>').length, 'Post editor');
+    const tweet = '<article data-testid="tweet"><a href="/author/status/123"><time>12:00</time></a>' +
+      '<div data-testid="tweetText">AI info<span data-beppu-overlay>Check</span></div></article>';
+    const timeline = load('https://x.com/home', tweet + tweet.replace('<time>', '<time aria-label="Protected account">'));
+    check(timeline.length === 1 && timeline[0].text === 'AI info' && !timeline[0].disclosure, 'X text and protected accounts');
+    check(!load('https://x.com/messages', tweet).length, 'X messages');
+    check(load('https://x.com/author/status/123', tweet + tweet.replace('123', '456')).length === 1, 'X replies');
+    const desktop = load('https://www.youtube.com/', '<ytd-rich-item-renderer><yt-lockup-view-model>' +
+      '<h3>Video title</h3></yt-lockup-view-model></ytd-rich-item-renderer>');
+    check(desktop.length === 1 && desktop[0].element === fixture.firstElementChild && desktop[0].text === 'Video title', 'YouTube nested cards');
+    const mobile = load('https://m.youtube.com/', '<ytm-video-with-context-renderer><div class="media-item-headline">温泉のニュース</div></ytm-video-with-context-renderer>');
+    check(mobile[0].text === '温泉のニュース', 'Mobile YouTube');
+    const watch = load('https://m.youtube.com/watch?v=abc', '<div id="player"><video></video></div>' +
+      '<ytm-slim-video-metadata-renderer><h1>Video</h1></ytm-slim-video-metadata-renderer>');
+    check(watch[0].media.tagName === 'VIDEO' && watch[0].text === 'Video', 'Mobile player and title');
+    const news = load('https://www.bbc.com/news', '<div data-testid="dundee-card"><h2>Headline</h2><p>Story</p></div>');
+    check(news[0].text === 'Headline\nStory', 'BBC card');
+    const story = load('https://www.bbc.com/news/articles/example', '<article><h1>Headline</h1>' +
+      '<div id="comments"><p>Reply</p></div><p>' + 'x'.repeat(5000) + '</p></article>');
+    check(story[0].text.length === 3000 && !story[0].text.includes('Reply'), 'Long article without comments');
+
+    if (window.CanvasRenderingContext2D) {
+      const source = document.createElement('canvas');
+      source.width = 1024;
+      source.height = 512;
+      const [photo] = load(home, '<article><img width="240" height="120" alt="" src="' + source.toDataURL() + '"></article>');
+      await photo.media.decode();
+      const jpeg = await capture(photo);
+      check(jpeg.startsWith('data:image/jpeg;base64,'), 'JPEG capture');
+      const image = new Image();
+      image.src = jpeg;
+      await image.decode();
+      check(image.naturalWidth === 768 && image.naturalHeight === 384, 'Scaled capture');
+      const original = HTMLCanvasElement.prototype.toDataURL;
+      try {
+        HTMLCanvasElement.prototype.toDataURL = () => { throw new DOMException('Blocked', 'SecurityError'); };
+        check(await capture(photo) === null, 'Cross-origin canvas failure');
+      } finally {
+        HTMLCanvasElement.prototype.toDataURL = original;
+      }
+    }
+  }
+
+  test().then(() => { result.textContent = count + ' checks passed'; })
+    .catch(error => { result.textContent = 'FAIL after ' + count + ' checks. ' + error.message; console.error(error); })
+    .finally(() => fixture.replaceChildren());
+</script>
+</html>

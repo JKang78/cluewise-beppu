@@ -1,0 +1,150 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  width: 335px;
+  font:
+    13px/1.45 system-ui,
+    sans-serif;
+  color: #202034;
+  padding: 20px;
+}
+header,
+label,
+a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  padding-bottom: 16px;
+}
+header img {
+  display: block;
+  width: 116px;
+  height: auto;
+}
+#status {
+  margin-left: auto;
+  background: #f1efff;
+  color: #6242cc;
+  font: 600 12px system-ui;
+  border: 0;
+  padding: 7px 11px;
+  cursor: pointer;
+  border-radius: 20px;
+}
+#status.ready {
+  background: #dcf6eb;
+  color: #096944;
+}
+#error {
+  background: #fff2e1;
+  color: #743910;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+label {
+  padding: 15px 0;
+  border-top: 1px solid #ededf4;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+}
+label,
+p,
+footer {
+  color: #666877;
+}
+b {
+  display: block;
+  color: #202034;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+input {
+  appearance: none;
+  border-radius: 22px;
+  width: 40px;
+  height: 23px;
+  flex: none;
+  cursor: pointer;
+  background: #dcdeea;
+  padding: 3px;
+  margin: 0;
+}
+input:before {
+  content: '';
+  width: 17px;
+  height: 17px;
+  background: white;
+  box-shadow: 0 1px 3px #191a3c26;
+  display: block;
+  border-radius: 100%;
+}
+input:checked {
+  background: #6946e8;
+}
+input:checked:before {
+  transform: translateX(17px);
+}
+p {
+  margin: 0 0 16px;
+  background: #f6f6fa;
+  border-radius: 12px;
+  font-size: 12px;
+  padding: 12px;
+}
+a {
+  justify-content: center;
+  color: #6946e8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 11px;
+}
+a.primary {
+  background: #6946e8;
+  color: white;
+}
+a:hover {
+  filter: brightness(0.9);
+}
+footer {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.launch {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 9px;
+}
+.launch button {
+  border: 1px solid #dcd7fa;
+  flex: 1;
+  background: #f6f5ff;
+  font: 600 13px system-ui;
+  color: #5035b2;
+  cursor: pointer;
+  border-radius: 11px;
+  padding: 10px 0;
+}
+.launch button:hover {
+  background: #eae6fe;
+}
+.demo-links {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 8px;
+}
+.demo-links a {
+  padding-inline: 3px;
+}
+.launch button:last-child {
+  flex: 0.55;
+}

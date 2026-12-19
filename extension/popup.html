@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>cluewise</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img src="demo/assets/wordmark.svg" alt="cluewise" />
+      <button
+        aria-label="Refresh connection"
+        title="Refresh connection"
+        id="status"
+      >
+        Connecting…
+      </button>
+    </header>
+    <div id="error" role="status" hidden></div>
+    <label
+      ><span><b>Auto-scan</b>Check visible posts as you scroll.</span
+      ><input type="checkbox" id="enabled" role="switch"
+    /></label>
+    <label
+      ><span><b>Include media</b>Send one readable image or frame when available.</span
+      ><input type="checkbox" id="media" role="switch"
+    /></label>
+    <p>
+      Visible titles and captions go to your local server and OpenAI. Avoid private feeds. Live checks use
+      API credits.
+    </p>
+    <div class="launch">
+      <button id="instagram">Instagram ↗</button><button id="youtube">YouTube ↗</button>
+      <button id="x">X ↗</button>
+    </div>
+    <div class="demo-links">
+      <a href="preview.html" target="_blank" class="primary">Instagram demo <span>↗</span></a>
+      <a href="preview.html#x" target="_blank" class="primary">X demo <span>↗</span></a>
+    </div>
+    <a href="preview.html#cluewise" target="_blank">Active debates <span>↗</span></a>
+    <footer>Opens in a compact Chrome window</footer>
+  </body>
+</html>

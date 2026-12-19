@@ -1,0 +1,131 @@
+.edu-plans {
+  width: min(100%, 800px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.edu-plans .between {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.edu-plans header p {
+  font-size: 15px;
+  max-width: 660px;
+  margin-top: 8px;
+}
+.plan-includes {
+  margin: 5px 0 auto;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.plan-includes li {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+  font-size: 14px;
+  color: #46455e;
+}
+.plan-includes svg {
+  color: var(--purple);
+  margin-top: 2px;
+}
+.plan-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.plan-card.selected {
+  border-color: var(--purple);
+  box-shadow: inset 0 0 0 1px var(--purple);
+}
+.plan-card h3 {
+  font-size: 17px;
+}
+.plan-price,
+.edu-plans p,
+.plan-usage {
+  font-size: 13px;
+}
+.plan-price {
+  color: var(--muted);
+}
+.plan-price strong {
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.plan-card .btn {
+  margin-top: 12px;
+}
+.plan-card .between {
+  min-height: 28px;
+}
+.edu-plans details {
+  border-top: 1px solid var(--line);
+}
+.edu-plans details[open] {
+  padding-bottom: 15px;
+}
+.edu-plans summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  list-style: none;
+  font-weight: 600;
+  padding: 14px 0;
+}
+.edu-plans summary::-webkit-details-marker {
+  display: none;
+}
+.edu-plans summary:hover {
+  color: var(--purple);
+}
+.edu-plans summary:focus-visible {
+  outline: 2px solid var(--purple);
+}
+.edu-plans details[open] summary svg {
+  transform: rotate(180deg);
+}
+.plan-usage {
+  margin-bottom: 12px;
+}
+.plan-usage progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 5px;
+  accent-color: var(--purple);
+}
+.plan-review [role='alert'] {
+  color: var(--danger);
+}
+.plan-review .actions-end {
+  margin-top: 0;
+}
+@media (max-width: 570px) {
+  .edu-plans {
+    gap: 12px;
+  }
+  .plan-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-card {
+    gap: 6px;
+  }
+  .plan-price strong {
+    font-size: 22px;
+  }
+}
